@@ -1,0 +1,13 @@
+<html>
+  <body>
+    <h2>Javascript HTML DOM</h2>
+    <p>Finding element by HTML</p>
+    <p class="intro">Hello World</p>
+    <p class="intro">This example demonstrates</p>
+    <p id="demo"></p>
+    <script>
+        const x =document.getElementsByClassName("intro");
+        document.getElementById("demo").innerHTML="getElementsByClassName"+ x[0].innerHTML
+    </script>
+  </body>
+</html>

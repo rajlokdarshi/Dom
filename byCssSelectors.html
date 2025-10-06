@@ -1,0 +1,16 @@
+<html>
+  <body>
+    <h2>Javascript HTML DOM</h2>
+    <p>Finding element by Query Selector</p>
+    <div>Div one</div>
+    <p class="intro">paragraph one</p>
+    <div>div two</div>
+    <p class="subheading">paragraph two</p>
+    <div> yet another div</div>
+    
+    <script>
+        var paragraph=document.querySelectorAll("p");
+        paragraph.forEach(paragraph=>paragraph.style.backgroundColor= "red")
+    </script>
+  </body>
+</html>

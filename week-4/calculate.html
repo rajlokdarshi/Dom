@@ -1,0 +1,32 @@
+<html>
+<script>
+  // function myfunction() {
+  //     const a=parseFloat(document.getElementById("first").value);
+  //     const b=parseFloat(document.getElementById("second").value);
+  //     // const element =document.getElementById("sum");
+  //     fetch("https://sum-server.100xdevs.com/sum?a="+a+ "&b="+b)
+  //     .then (function(response){
+  //       response.text()
+  //       .then(function(ans){
+  //         document.getElementById("sum").innerHTML=ans;
+  //       })
+
+  //     })
+  // }
+ async function myfunction(){
+  const a=parseFloat(document.getElementById("first").value);
+  const b=parseFloat(document.getElementById("second").value);
+  const result=await fetch("https://sum-server.100xdevs.com/sum?a="+a+ "&b="+b)
+  const ans= await result.text();
+  document.getElementById("sum").innerHTML=ans;
+  }
+</script>
+
+<body>
+  <input id="first" type="number" placeholder="First Number"></input><br><br>
+  <input id="second" type="number" placeholder="Second Number"></input><br><br>
+  <button onclick="myfunction()">calculate</button>
+  <div id="sum">Hi</div>
+</body>
+
+</html>

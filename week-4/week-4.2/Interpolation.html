@@ -1,0 +1,42 @@
+<html>    
+    <body>
+
+        <input id="title" type="text" placeholder="title">
+        <br><br>
+        <input id="description" type="text" placeholder="description">
+        <br><br>
+        <button onclick="addTodo()">Add Todo</button>
+        <div id="container"></div>
+        <script>
+            let global = 1;
+
+            function addTodo() {
+                const title = document.getElementById("title").value;
+                const description = document.getElementById("description").value;
+                const parent = document.getElementById("container");
+                parent.appendChild(createChild(title, description, global++));
+            }
+
+            function markAsDone(todoId) {
+                const parent = document.getElementById(todoId);
+                parent.children[2].innerHTML = "Done!";
+            }
+
+            function createChild(title, description, id) {
+                const child = document.createElement("div");
+                const firstgrandchild = document.createElement("div");
+                firstgrandchild.innerHTML = title;
+                const secondgrandchild = document.createElement("div");
+                secondgrandchild.innerHTML = description;
+                const thirdgrandchild = document.createElement("button");
+                thirdgrandchild.innerHTML = "Mark as done";
+                thirdgrandchild.setAttribute("onclick", `markAsDone(${id})`);
+                child.append(firstgrandchild);
+                child.append(secondgrandchild);
+                child.append(thirdgrandchild);
+                child.setAttribute("id", id);
+                return child;
+            }
+        </script>
+    </body>
+</html>

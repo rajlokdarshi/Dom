@@ -1,0 +1,25 @@
+<html>
+    <script>
+        function Calculateinterest(){
+            const x=document.getElementById("principal").value;
+            const y=document.getElementById("rate").value;
+            const z=document.getElementById("time").value;
+            fetch("https://sum-server.100xdevs.com/interest?principal="+x+"&rate="+y+"&time="+z)
+            .then(function(response){
+                response.json().then(function(finalans){
+                 document.getElementById("check").innerHTML=finalans.total
+                })
+            })
+            // document.getElementById("check").innerHTML=y
+
+        }
+    </script>
+    <body>
+      <input id="principal" type="text" placeholder="principal"><br><br>
+      <input id="rate" type="text" placeholder="rate"><br><br>
+      <input id="time" type="text" placeholder="time"><br><br>
+      <button onclick="Calculateinterest()">Calculate</button>
+      <input id="time" type="text" placeholder="time"><br><br>
+      <p id="check">check</p>
+    </body>
+</html>

@@ -1,0 +1,21 @@
+<html>
+        <body>
+            <h1>The element object</h1>
+            <h2>The replacechild() method</h2>
+            <ul id="myList">
+                <li>Coffee</li>
+                <li>Tea</li>
+                <li>Milk</li>
+            </ul>
+            <p>click "Replace"  to replace the second item in the list</p>
+            <button onclick="myFunction()">Replace</button>
+            <p>the example replace the text node "Tea" with text node ""Juice</p>
+            <script>
+                function myFunction(){
+                 const element = document.getElementById("myList").children[1];
+                 const newNode= document.createTextNode("Juice");
+                 element.replaceChild(newNode,element.childNodes[0])
+                }
+            </script>
+        </body>
+</html>
